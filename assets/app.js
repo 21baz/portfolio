@@ -22,13 +22,13 @@ const projects = [
     tech: ["HTML", "CSS", "JavaScript"]
   },
   {
-    title: "Sports E-Commerce Website",
+    title: "Boxing E-Commerce Website Demo",
     tag: "Full-Stack Web App",
-    description: "Group-built sports shop with product pages, customer management and database-backed features.",
-    img: "assets/img/sports-shop.jpg",
-    live: "./project-sports-shop.html",
+    description: "Built a boxing e-comerce app demo for a custom ring building business focsing on simple web design.",
+    img: "assets/img/boxing_app.jpg",
+    live: "https://fancy-marigold-7f828f.netlify.app",
     code: "#",
-    tech: ["PHP", "HTML", "CSS", "MySQL"]
+    tech: ["Codex"]
   },
   {
     title: "DIGM Activity Manager",
