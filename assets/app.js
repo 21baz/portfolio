@@ -1,153 +1,30 @@
 // /assets/app.js
 // Projects grid + parallax + reveal + LiquidChrome (pure WebGL — no external libs)
 
-// ---------------- Projects data (3 real pages) ----------------
-const projects = [
-  {
-    title: "Real-Time Weather Dashboard",
-    tag: "Data Dashboard",
-    description: "Interactive Python dashboard for cleaning, analysing and visualising weather-station data with alerts and trend comparisons.",
-    img: "assets/img/weather-dashboard.jpg",
-    live: "https://bradford-weather-dashboard-xgg6cmuetwzafs9drjpngj.streamlit.app",
-    code: "https://github.com/21baz/bradford-weather-dashboard",
-    tech: ["Python", "FastAPI", "Panel", "Pandas"]
-  },
-  {
-    title: "Tic-Tac-Toe AI",
-    tag: "Web Game",
-    description: "Browser game with AI difficulty levels, custom colours, dynamic game logic and win animations.",
-    img: "assets/img/tictactoe.jpg",
-    live: "https://21baz.github.io/tic-tac-toe-ai/",
-    code: "https://github.com/21baz/tic-tac-toe-ai",
-    tech: ["HTML", "CSS", "JavaScript"]
-  },
-  {
-    title: "Boxing E-Commerce Website Demo",
-    tag: "Full-Stack Web App",
-    description: "Built a boxing e-comerce app demo for a custom ring building business focsing on simple web design.",
-    img: "assets/img/boxing_app.jpg",
-    live: "https://fancy-marigold-7f828f.netlify.app",
-    code: "#",
-    tech: ["Codex"]
-  },
-  {
-    title: "DIGM Activity Manager",
-    tag: "Java Desktop App",
-    description: "Java GUI tool for viewing, editing and reassigning shared event records stored in CSV files.",
-    img: "assets/img/digm-tool.jpg",
-    live: "./project-digm-tool.html",
-    code: "#",
-    tech: ["Java", "CSV", "GUI"]
-  }
-];
-const grid  = document.getElementById('projectGrid');
+import { createProjectCard } from './project-card.js';
+
+const grid = document.getElementById('projectGrid');
 const yearEl = document.getElementById('year');
 
-function renderProjects(items){
-  const frag = document.createDocumentFragment();
-  const spans = ['sp-feat', 'sp-auxTall', 'sp-wide'];
+async function loadProjects() {
+  try {
+    const response = await fetch(new URL('./projects.json', import.meta.url));
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-  items.forEach((p, i) => {
-    const card = document.createElement('article');
-    card.className = `project-card reveal ${spans[i] || 'sp-wide'}`;
-
-    // If the project has live+code, render project card with image + links
-    if (p.live && p.code) {
-    
-      // Background image
-      const bg = document.createElement('div');
-      bg.className = 'bg';
-      bg.style.backgroundImage = `url('${p.img}')`;
-    
-      // Meta container
-      const meta = document.createElement('div');
-      meta.className = 'meta';
-    
-      // Left side (title)
-      const left = document.createElement('div');
-    
-      const h3 = document.createElement('h3');
-      h3.textContent = p.title;
-    
-      left.append(h3);
-    
-      // Links container
-      const links = document.createElement('div');
-      links.className = 'project-links';
-    
-      // Live demo button
-      const live = document.createElement('a');
-      live.className = 'pill-link';
-      live.href = p.live;
-      live.target = '_blank';
-      live.rel = 'noopener';
-      live.textContent = 'Live demo →';
-    
-      // Code button
-      const code = document.createElement('a');
-      code.className = 'pill-link';
-      code.href = p.code;
-      code.target = '_blank';
-      code.rel = 'noopener';
-      code.textContent = 'Code →';
-    
-      links.append(live, code);
-      meta.append(left, links);
-    
-      // Add image + content to card
-      card.append(bg, meta);
-    
-      frag.appendChild(card);
-      return;
-    }
-
-    // Otherwise render your existing “local case-study page” tile style
-    const bg = document.createElement('div');
-    bg.className = 'bg';
-    bg.style.backgroundImage = `url('${p.img}')`;
-
-    const meta = document.createElement('div'); 
-    meta.className = 'meta';
-
-    const left = document.createElement('div');
-    const h3 = document.createElement('h3'); 
-    h3.textContent = p.title;
-
-    const sub = document.createElement('div'); 
-    sub.className = 'sub'; 
-    sub.textContent = p.desc || '';
-
-    left.append(h3, sub);
-
-    const btn = document.createElement('a');
-    btn.className = 'circle-btn'; 
-    btn.href = p.url; 
-    btn.target = '_self';
-    btn.rel = 'noopener';
-    btn.setAttribute('aria-label', `Open ${p.title}`);
-    btn.innerHTML = `
-      <svg viewBox="0 0 24 24" class="arrow-icon" aria-hidden="true">
-        <path d="M7 12h10M13 8l4 4-4 4"/>
-      </svg>
-    `;
-
-    const stretched = document.createElement('a');
-    stretched.className = 'stretched';
-    stretched.href = p.url; 
-    stretched.target = '_self';
-    stretched.rel = 'noopener';
-    stretched.setAttribute('aria-label', `View ${p.title}`);
-
-    meta.append(left, btn);
-    card.append(bg, meta, stretched);
-    frag.appendChild(card);
-  });
-
-  grid.innerHTML = '';
-  grid.appendChild(frag);
+    const projects = await response.json();
+    const cards = projects.map((project, index) => {
+      const card = createProjectCard(project);
+      const spans = ['sp-feat', 'sp-auxTall'];
+      card.classList.add(spans[index] ?? 'sp-wide');
+      return card;
+    });
+    grid.replaceChildren(...cards);
+    collectParallax();
+  } catch (error) {
+    grid.textContent = 'Projects are temporarily unavailable.';
+    console.error('Could not load portfolio projects', error);
+  }
 }
-
-
 
 // ---------------- Reveal + Parallax ----------------
 const revealObserver = new IntersectionObserver((entries) => {
@@ -354,7 +231,7 @@ function initLiquidChrome(){
 // ---------------- Boot ----------------
 function init(){
   if (yearEl) yearEl.textContent = new Date().getFullYear();
-  renderProjects(projects);
+  loadProjects();
   collectParallax();
   primeReveal();
   enableSmoothScroll();

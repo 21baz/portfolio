@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add a portfolio project</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <script type="module" src="/tools/project-editor.js"></script>
+  <style>
+    body { background: #141218; color: #fff; }
+    main { max-width: 65rem; margin: 3rem auto; padding: 0 1.25rem; }
+    .editor { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+    form, label { display: grid; gap: .45rem; }
+    form { gap: 1rem; }
+    input, textarea, button { font: inherit; color: inherit; }
+    input, textarea { width: 100%; min-width: 0; padding: .55rem; background: #26222c; border: 1px solid #77717e; border-radius: .4rem; }
+    textarea { resize: vertical; }
+    button { width: fit-content; padding: .65rem 1rem; border: 0; border-radius: .45rem; background: #ff9bcd; color: #23141f; cursor: pointer; }
+    button:disabled { opacity: .65; cursor: wait; }
+    #status { min-height: 1.5em; margin: 0; }
+    h2 { margin: 0 0 .75rem; }
+    @media (max-width: 680px) { .editor { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Add a portfolio project</h1>
+    <p>Save the card to your local portfolio, then commit and push the changes to publish it.</p>
+    <div class="editor">
+      <form>
+        <label>Project title <input name="title" required maxlength="70"></label>
+        <label>Description <textarea name="description" required maxlength="240" rows="3"></textarea></label>
+        <label>Technologies (comma separated) <input name="technologies" maxlength="260"></label>
+        <label>Live demo URL <input name="demo" type="url"></label>
+        <label>Code URL <input name="code" type="url"></label>
+        <label>Screenshot (optional) <input name="image" type="file" accept="image/jpeg,image/png,image/webp"></label>
+        <button type="submit">Save project</button>
+        <p id="status" role="status"></p>
+        <a href="/#projects" target="_blank" rel="noopener">Preview local portfolio ↗</a>
+      </form>
+      <section aria-labelledby="preview-title">
+        <h2 id="preview-title">Card preview</h2>
+        <div id="preview"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

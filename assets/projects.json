@@ -1,0 +1,44 @@
+[
+  {
+    "title": "Bradford Weather Intelligence",
+    "description": "Combines live Open-Meteo conditions with historical university weather-station data. Includes CSV cleaning, interactive trends, weather alerts and correlation analysis.",
+    "image": "assets/img/weather-dashboard.jpg",
+    "demo": "https://bradford-weather-dashboard-xgg6cmuetwzafs9drjpngj.streamlit.app",
+    "code": "https://github.com/21baz/bradford-weather-dashboard",
+    "technologies": [
+      "Python",
+      "Streamlit",
+      "Pandas",
+      "Plotly"
+    ]
+  },
+  {
+    "title": "Card Probability Calculator",
+    "description": "Calculates draw odds after known cards are removed. Parses card shorthand, handles overlapping selections and shows the calculation breakdown.",
+    "image": "assets/img/card-probability.webp",
+    "demo": "https://card-probability-calculator.streamlit.app",
+    "code": "https://github.com/21baz/card-probability-calculator",
+    "technologies": [
+      "Python",
+      "Streamlit"
+    ]
+  },
+  {
+    "title": "Tic-Tac-Toe AI",
+    "description": "A browser game with multiple AI difficulty levels, custom colours, move validation and animated win states.",
+    "image": "assets/img/tictactoe.jpg",
+    "demo": "https://21baz.github.io/tic-tac-toe-ai/",
+    "code": "https://github.com/21baz/tic-tac-toe-ai",
+    "technologies": [
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ]
+  },
+  {
+    "title": "IronRing E-Commerce Demo",
+    "description": "A storefront prototype for a custom boxing-ring business, with product browsing and an interactive ring builder.",
+    "image": "assets/img/boxing_app.jpg",
+    "demo": "https://fancy-marigold-7f828f.netlify.app"
+  }
+]

@@ -145,49 +145,24 @@ header .right{display:flex; gap:.5rem; align-items:center}
   box-shadow: 0 12px 34px rgba(0,0,0,.28);
 }
 
-/* Project screenshot image */
+/* Project screenshot and summary */
 .project-card .bg{
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-size: cover;
-  background-position: center;
-  opacity: 1;
-  filter: none;
-  transform: none;
-  transition: none;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 8;
+  object-fit: cover;
+  object-position: center top;
+  background: #24242a;
 }
 
-/* Remove heavy dark overlay */
-.project-card::before{
-  display: none;
-}
-
-/* Bottom info bar */
 .project-card .meta{
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 2;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
   padding: 1rem;
   color: #fff;
-  background: linear-gradient(
-    180deg,
-    rgba(0,0,0,0) 0%,
-    rgba(0,0,0,.45) 100%
-  );
 }
-.project-card h3{ margin:0; font-size: clamp(18px, 2vw, 24px); line-height:1.1; }
-.project-card .sub{ margin:.25rem 0 0 0; font-size:.85rem; color: rgba(255,255,255,.85); }
 
-/* A11y stretched link sits under the button now */
-.project-card a.stretched{ position:absolute; inset:0; z-index:3; }
-.project-card a.stretched:focus-visible{ outline:2px solid #ff72bd; outline-offset:3px; }
+.project-card h3{ margin:0; font-size: clamp(18px, 2vw, 24px); line-height:1.15; }
+.project-card .sub{ margin:.5rem 0 0; font-size:.95rem; color: rgba(255,255,255,.85); }
+.project-technologies{ margin:.55rem 0 0; font-size:.82rem; color: #efb9d6; }
 
 /* keep the round button above the full-card link */
 .circle-btn{
@@ -264,20 +239,21 @@ header .right{display:flex; gap:.5rem; align-items:center}
   transform: scale(1);
 }
 
-/* === Spans tailored for three items === */
-.sp-feat{ grid-column: span 8; grid-row: span 5; min-height: 520px; }
-.sp-auxTall{ grid-column: span 4; grid-row: span 5; }
-.sp-wide{ grid-column: span 6; grid-row: span 4; }
+/* Project grid spans */
+.sp-feat{ grid-column: span 8; }
+.sp-auxTall{ grid-column: span 4; }
+.sp-auxTall .bg{ aspect-ratio: 4 / 3; }
+.sp-wide{ grid-column: span 6; }
 
 @media (max-width: 1100px){
   .projects-grid{ grid-template-columns: repeat(8, 1fr); }
-  .sp-feat{ grid-column: span 8; grid-row: span 5; }
-  .sp-auxTall{ grid-column: span 8; grid-row: span 4; }
-  .sp-wide{ grid-column: span 8; grid-row: span 4; }
+  .sp-feat{ grid-column: span 8; }
+  .sp-auxTall{ grid-column: span 8; }
+  .sp-wide{ grid-column: span 8; }
 }
 @media (max-width: 720px){
   .projects-grid{ grid-template-columns: repeat(4, 1fr); }
-  .sp-feat, .sp-auxTall, .sp-wide{ grid-column: span 4; grid-row: span 3; min-height: 280px; }
+  .sp-feat, .sp-auxTall, .sp-wide{ grid-column: span 4; }
 }
 
 /* Footer bar */
