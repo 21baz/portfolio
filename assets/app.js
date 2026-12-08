@@ -1,4 +1,4 @@
-import { createProjectCard } from './project-card.js?v=experiments';
+import { createProjectCard } from './project-card.js?v=check-in';
 
 const grid = document.getElementById('projectGrid');
 const experiments = document.getElementById('experiments');

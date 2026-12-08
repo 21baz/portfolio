@@ -11,7 +11,7 @@ const maxImageBytes = 750_000;
 const maxBodyBytes = 1_010_000;
 const contentTypes = {
   html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8',
-  js: 'text/javascript; charset=utf-8', json: 'application/json',
+  js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', json: 'application/json',
   jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp'
 };
 
@@ -109,8 +109,8 @@ createServer(async (request, response) => {
 
   if (request.method !== 'GET') return send(response, 405, 'Method not allowed.');
 
-  const path = { '/': 'index.html', '/add-project': 'tools/project-editor.html' }[route] ?? route.slice(1);
-  if (!/^((?:index|ironring|liquid-chrome)\.html|tools\/project-editor\.js|assets\/[\w-]+\.(css|js|json)|assets\/img\/[\w-]+\.(jpg|png|webp))$/.test(path)
+  const path = { '/': 'index.html', '/add-project': 'tools/project-editor.html', '/check-in/': 'check-in/index.html' }[route] ?? route.slice(1);
+  if (!/^((?:index|ironring|liquid-chrome)\.html|tools\/project-editor\.js|check-in\/(?:index\.html|check-in\.css|check-in\.mjs|demo\.mjs|sw\.js)|assets\/[\w-]+\.(css|js|json)|assets\/img\/[\w-]+\.(jpg|png|webp))$/.test(path)
       && path !== 'tools/project-editor.html') {
     return send(response, 404, 'Page not found.');
   }

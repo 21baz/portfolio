@@ -1,0 +1,66 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #f6f0e8;
+  background: #191716;
+  --panel: #23201f;
+  --border: #49403a;
+  --muted: #cac0b4;
+  --accent: #edb877;
+  --live: #a9d9bc;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); text-underline-offset: .25em; }
+:focus-visible { outline: 3px solid #edb877; outline-offset: 4px; }
+h1, h2, p { margin: 0; }
+.topbar, main { width: min(70rem, calc(100% - 2.5rem)); margin-inline: auto; }
+.topbar { min-height: 3.75rem; border-bottom: 1px solid var(--border); display: flex; gap: 1rem; align-items: center; justify-content: space-between; font-size: .85rem; }
+.topbar a { font-weight: 700; }
+.topbar span { color: var(--muted); }
+main { padding-block: clamp(1.4rem, 4vw, 3.75rem); }
+.intro { display: grid; grid-template-columns: 1.2fr minmax(15rem, .8fr); align-items: end; gap: clamp(1.15rem, 4vw, 4rem); }
+.eyebrow { color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+h1 { margin: .47rem 0 .65rem; font-size: clamp(3.1rem, 8vw, 6.1rem); line-height: .92; letter-spacing: -.065em; }
+.lede { max-width: 42ch; color: var(--muted); line-height: 1.5; }
+.instructions { padding: 1.05rem 1.2rem; border-left: 2px solid var(--accent); background: var(--panel); }
+h2 { font-size: 1.25rem; letter-spacing: -.025em; }
+.instructions ol { color: var(--muted); padding-left: 1.15rem; margin: .5rem 0 0; line-height: 1.55; }
+.stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .7rem; margin: 1.65rem 0 .9rem; }
+.stats div { border: 1px solid var(--border); padding: .65rem .9rem; }
+.stats dt { font-size: .8rem; color: var(--muted); }
+.stats dd { margin: .05rem 0 0; font-size: 1.8rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+.entrances { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .9rem; }
+.gate, .timeline { min-width: 0; border: 1px solid var(--border); border-radius: .55rem; background: var(--panel); padding: 1rem; }
+.gate-heading, .timeline-heading { display: flex; align-items: center; justify-content: space-between; gap: .55rem; }
+.connection { border: 1px solid #81634b; border-radius: 1rem; color: #f5c392; padding: .2rem .55rem; font-size: .76rem; font-weight: 700; }
+.connection.online { border-color: #6a9f7e; color: var(--live); }
+.queue-label { color: var(--muted); margin-top: .23rem; font-size: .83rem; }
+form { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: .5rem; margin: .8rem 0 .65rem; }
+label { display: grid; gap: .28rem; font-size: .77rem; color: var(--muted); font-weight: 720; }
+input, button { font: inherit; font-size: .88rem; }
+input { min-width: 0; width: 100%; min-height: 2.7rem; border: 1px solid #776960; border-radius: .35rem; background: #171615; padding-inline: .65rem; color: #fff5e9; }
+button { min-height: 2.7rem; border: 1px solid transparent; border-radius: .35rem; cursor: pointer; font-weight: 720; padding: .4rem .7rem; }
+.primary { color: #251a12; background: var(--accent); }
+.primary:hover { background: #ffd09a; }
+.secondary { color: #ffe0b7; border-color: #8d7056; background: transparent; }
+.secondary:hover { background: #382c24; }
+.gate-feedback { min-height: 1.3rem; margin-top: .55rem; color: #f3d3ab; font-size: .86rem; }
+.timeline { margin-top: 1rem; }
+.text-button { color: var(--accent); background: transparent; text-decoration: underline; text-underline-offset: .2em; }
+#log { padding: 0; margin: .2rem 0; list-style: none; }
+#log li { display: grid; grid-template-columns: 5rem 6rem 1fr; gap: .6rem; padding: .55rem 0; border-top: 1px solid var(--border); font-size: .87rem; }
+#log li > span:last-child, #empty-log, .notes p { color: var(--muted); }
+#empty-log { margin: .4rem 0; font-size: .9rem; }
+#log .admitted { color: var(--live); }
+#log .duplicate, .notice { color: #ffd0a3; }
+.notice { margin: .8rem 0; }
+.notes { max-width: 65ch; margin-top: 1.6rem; }
+.notes p { margin-top: .5rem; line-height: 1.55; }
+@media (max-width: 660px) {
+  .topbar, main { width: calc(100% - 1.5rem); }
+  .intro, .entrances { grid-template-columns: 1fr; }
+  .stats div, .gate, .timeline { padding-inline: .68rem; }
+  #log li { grid-template-columns: auto 1fr; }
+  #log li > span:last-child { grid-column: 1 / -1; }
+}

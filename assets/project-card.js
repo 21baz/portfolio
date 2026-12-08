@@ -10,7 +10,7 @@ export function projectLink(value) {
 }
 
 function localProjectLink(value) {
-  if (typeof value !== 'string' || !/^\.\/[a-z0-9-]+\.html$/.test(value)) return null;
+  if (typeof value !== 'string' || !/^\.\/[a-z0-9-]+(?:\.html|\/)$/.test(value)) return null;
   return new URL(value, document.baseURI).href;
 }
 

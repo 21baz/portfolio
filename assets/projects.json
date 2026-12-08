@@ -59,15 +59,16 @@
     "codeLabel": "GitHub project"
   },
   {
-    "title": "Fantasy Character Generator",
+    "title": "Fight Night Check-In",
     "collection": "experiments",
     "status": "Prototype",
-    "description": "A React app that generates fantasy character profiles with Gemini. It can create portraits, regenerate backstories, and save characters in a local collection.",
-    "code": "https://github.com/21baz/Fantasy-Character-Generator",
+    "description": "Try two check-in gates that can work offline. Scan the same sample ticket at both gates, reconnect, and see how the queues reconcile without admitting the guest twice.",
+    "preview": "./check-in/",
+    "previewLabel": "Try check-in",
     "technologies": [
-      "React",
-      "TypeScript",
-      "Gemini API"
+      "JavaScript",
+      "Service Worker",
+      "Web Storage"
     ]
   },
   {

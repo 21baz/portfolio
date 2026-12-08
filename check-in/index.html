@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b1919">
+  <meta name="description" content="An interactive prototype showing how two event entrances reconcile ticket scans after reconnecting.">
+  <title>Fight Night Check-In | Basmah Vania</title>
+  <link rel="stylesheet" href="./check-in.css">
+  <script type="module" src="./demo.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="../#experiments">← Portfolio</a>
+    <span>Event operations</span>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Interactive prototype</p>
+        <h1 id="page-title">Fight Night<br>Check-In</h1>
+        <p class="lede">Two entrances. One guest list. See how check-in works when the venue’s Wi-Fi drops.</p>
+      </div>
+      <aside class="instructions">
+        <h2>Try a duplicate scan</h2>
+        <ol>
+          <li>Check in <strong>FN-104</strong> at both offline gates.</li>
+          <li>Bring each gate online, in either order.</li>
+          <li>Compare the admission and duplicate in the event log.</li>
+        </ol>
+      </aside>
+    </section>
+
+    <dl class="stats" aria-label="Event totals">
+      <div><dt>Admitted</dt><dd id="admitted">0</dd></div>
+      <div><dt>Queued</dt><dd id="queued">0</dd></div>
+      <div><dt>Duplicates flagged</dt><dd id="duplicates">0</dd></div>
+    </dl>
+
+    <p id="storage-warning" class="notice" hidden>Browser storage is unavailable. This session will reset when you reload.</p>
+    <noscript><p class="notice">Enable JavaScript to try both entrances and see the event log.</p></noscript>
+    <div id="entrances" class="entrances" aria-label="Ticket entrances"></div>
+
+    <section class="timeline" aria-labelledby="log-title">
+      <div class="timeline-heading">
+        <h2 id="log-title">Event log</h2>
+        <button type="button" class="text-button" id="reset" hidden>Reset demo</button>
+      </div>
+      <ol id="log" aria-label="Synced scans"></ol>
+      <p id="empty-log">Synced scans will appear here.</p>
+    </section>
+
+    <section class="notes" aria-labelledby="notes-title">
+      <h2 id="notes-title">How it works</h2>
+      <p>Each gate has its own queue. The first scan received during sync counts as the admission. A second scan for the same ticket is flagged, and retrying an already synced entry keeps its original result.</p>
+      <p>This prototype uses sample ticket codes and simulates the entrances and shared guest list in one browser. The queue survives a refresh when browser storage is available.</p>
+    </section>
+  </main>
+  <template id="gate-template">
+    <section class="gate">
+      <div class="gate-heading"><h2></h2><span class="connection"></span></div>
+      <p class="queue-label"></p>
+      <form>
+        <label>Ticket code <input name="ticket" required maxlength="12" value="FN-104" autocapitalize="characters" autocomplete="off" spellcheck="false"></label>
+        <button class="primary" type="submit">Check in ticket</button>
+      </form>
+      <button class="secondary" type="button" data-network></button>
+      <p class="gate-feedback" role="status"></p>
+    </section>
+  </template>
+</body>
+</html>
