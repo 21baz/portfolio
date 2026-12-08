@@ -1,0 +1,121 @@
+.home {
+  background: linear-gradient(180deg, #ff9bd1, #ffd1e7);
+  color: #4a0d2e;
+}
+.home .shell { width: min(75rem, calc(100% - 2.5rem)); }
+.home .site-header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 5;
+  background: transparent;
+  border: 0;
+}
+.home .header-inner { min-height: 3.25rem; }
+.home .site-header a {
+  padding: .32rem .65rem;
+  border-radius: 2rem;
+  background: #ffd8edc9;
+  color: #791347;
+  font-size: .75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.home .site-header a:hover { background: #ffebf5; }
+.home .site-header nav { gap: .5rem; }
+
+.liquid-hero {
+  display: grid;
+  place-items: center;
+  min-height: max(34rem, 91svh);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #fb91ca;
+  border-bottom: 0;
+}
+.hero-backdrop, .hero-art { position: absolute; inset: 0; pointer-events: none; }
+.hero-backdrop { background: radial-gradient(ellipse at 50% 0%, #ffd5ea 0%, #ff9bd1 45%, #f77ab8 100%); }
+.hero-art { display: grid; place-items: center; }
+.liquid-frame {
+  width: min(calc(100% - 2rem), 980px, 138svh);
+  aspect-ratio: 16 / 9;
+  position: relative;
+  border-radius: clamp(1.25rem, 4vw, 2.5rem);
+  overflow: hidden;
+  box-shadow: 0 18px 54px #8e205343;
+  background: radial-gradient(ellipse at 75% 28%, #ffd5ed, transparent 62%), linear-gradient(125deg, #ffd4e9, #f181bc 68%, #ee62ae);
+}
+#liquidCanvas { width: 100%; height: 100%; display: block; mix-blend-mode: overlay; }
+.hero-composition {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(17rem, 23.75rem);
+  align-items: end;
+  gap: clamp(1rem, 4vw, 3rem);
+  padding-block: 4rem;
+}
+.liquid-hero h1 {
+  color: #cf2477;
+  font: 400 clamp(4.5rem, 12vw, 12.5rem)/.84 "Bebas Neue", Impact, sans-serif;
+  letter-spacing: -.015em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.liquid-hero h1 span { display: block; }
+.hero-note {
+  color: #59143a;
+  background: #ffd9ec;
+  padding: 1rem 1.2rem;
+  border-radius: 1.2rem;
+  box-shadow: 0 10px 30px #90245026;
+}
+.hero-note > p + p { margin-top: .45rem; }
+.hero-note .actions { margin-top: .85rem; }
+[data-depth] { transform: translate3d(0, var(--parallax-y, 0px), 0); }
+.scroll-cue {
+  position: absolute;
+  z-index: 3;
+  right: max(1.25rem, calc((100vw - 75rem) / 2));
+  bottom: .9rem;
+  padding: .25rem .5rem;
+  color: #64103d;
+  font-size: .78rem;
+  font-weight: 800;
+}
+.scroll-cue span { display: inline-block; margin-left: .16em; }
+.pink-projects {
+  background:
+    repeating-linear-gradient(to right, #ffedf9 0 2px, transparent 2px 120px),
+    repeating-linear-gradient(to bottom, #ffedf9 0 2px, transparent 2px 120px),
+    linear-gradient(#fcb0db, #ff84c4);
+}
+.home .section h2 {
+  color: #9c1a57;
+  font: 400 clamp(2.8rem, 7vw, 6rem)/.9 "Bebas Neue", Impact, sans-serif;
+  letter-spacing: .015em;
+}
+.home .project-card { background: #21141e; color: #fff8fc; border-color: #642b4b; box-shadow: 0 10px 24px #75224b40; }
+.home .project-card .sub { color: #f0d9e7; }
+.home .project-technologies { color: #ffb8dc; }
+.home .project-card .pill-link:not(:first-child), .home .project-card:not(.featured-project) .pill-link {
+  color: #ffe2f0;
+  border-color: #e4a8c6;
+}
+.home .project-card .pill-link:not(:first-child):hover, .home .project-card:not(.featured-project) .pill-link:hover { background: #4c293f; }
+.home .project-card :focus-visible { outline-color: #ffc9e5; }
+.home .about p, .home .site-footer { color: #59143a; }
+
+@media (max-width: 650px) {
+  .home .shell { width: calc(100% - 2rem); }
+  .liquid-hero { min-height: max(32rem, 82svh); }
+  .hero-art { align-items: start; padding-top: 4.2rem; }
+  .liquid-frame { width: calc(100% - 2rem); aspect-ratio: 1.18; }
+  .hero-composition { grid-template-columns: 1fr; gap: .9rem; padding-block: 5.5rem 3.1rem; }
+  .liquid-hero h1 { font-size: clamp(4.3rem, 17vw, 6.6rem); }
+  .hero-note { max-width: 25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-depth] { transform: none; }
+}

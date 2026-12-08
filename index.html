@@ -5,11 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Basmah Vania | Software Engineering Portfolio</title>
   <meta name="description" content="Software engineering portfolio of Basmah Vania, a University of Bradford student. Explore full-stack projects, a weather dashboard and source code.">
-  <meta name="theme-color" content="#fff4f8">
+  <meta name="theme-color" content="#ff9bd1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap">
   <link rel="stylesheet" href="./assets/app.css">
+  <link rel="stylesheet" href="./assets/home.css">
   <script type="module" src="./assets/app.js"></script>
+  <script type="module" src="./assets/motion.js"></script>
 </head>
-<body>
+<body class="home">
   <a class="skip" href="#projects">Skip to projects</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -23,22 +28,33 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="intro-title">
-      <div class="shell hero-inner">
-        <p class="eyebrow">Software engineering student · University of Bradford</p>
-        <h1 id="intro-title">Basmah Vania</h1>
-        <p class="hero-lead">I build web applications and work with data. I’m looking for graduate and junior software engineering roles.</p>
-        <div class="actions">
-          <a class="button" href="./ironring.html">Read the IronRing case study</a>
-          <a class="button secondary" href="https://github.com/21baz">GitHub</a>
+    <section class="hero liquid-hero" aria-labelledby="intro-title">
+      <div class="hero-backdrop" data-depth="0.06" aria-hidden="true"></div>
+      <div class="hero-art" data-depth="0.2" aria-hidden="true">
+        <div class="liquid-frame">
+          <canvas id="liquidCanvas"></canvas>
         </div>
       </div>
+      <div class="shell hero-composition" data-depth="-0.1">
+        <h1 id="intro-title"><span>Basmah</span> <span>Vania</span></h1>
+        <div class="hero-note">
+          <p class="eyebrow">Software engineering student · University of Bradford</p>
+          <p>I build web applications and work with data. I’m looking for graduate and junior software engineering roles.</p>
+          <div class="actions">
+            <a class="button" href="./ironring.html">Read the IronRing case study</a>
+            <a class="button secondary" href="https://github.com/21baz">GitHub</a>
+          </div>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
     </section>
 
-    <section id="projects" class="section shell" aria-labelledby="projects-title">
-      <h2 id="projects-title">Selected projects</h2>
-      <div class="projects-grid" id="projectGrid">
-        <p class="project-fallback">Explore the <a href="./ironring.html">IronRing case study</a> or browse the <a href="https://github.com/21baz">public repositories</a>.</p>
+    <section id="projects" class="section pink-projects" aria-labelledby="projects-title">
+      <div class="shell">
+        <h2 id="projects-title">Selected projects</h2>
+        <div class="projects-grid" id="projectGrid">
+          <p class="project-fallback">Explore the <a href="./ironring.html">IronRing case study</a> or browse the <a href="https://github.com/21baz">public repositories</a>.</p>
+        </div>
       </div>
     </section>
 
