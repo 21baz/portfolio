@@ -100,6 +100,7 @@ h1, h2, h3 { line-height: 1.12; letter-spacing: -.035em; }
 }
 .featured-project .bg { grid-column: 2; grid-row: 1; align-self: stretch; height: 100%; }
 .featured-project .meta { grid-column: 1; grid-row: 1; align-self: center; padding: clamp(1rem, 3vw, 2.2rem); }
+.featured-project .meta:only-child { grid-column: 1 / -1; }
 .featured-project h3 { font-size: clamp(2rem, 4vw, 3.35rem); }
 .featured-project .sub { font-size: 1rem; max-width: 31rem; }
 .featured-project .project-links { padding-top: 1.1rem; }
