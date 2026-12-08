@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IronRing Case Study | Basmah Vania</title>
+  <meta name="description" content="How the IronRing storefront turns a custom boxing ring configuration into a versioned quote.">
+  <meta name="theme-color" content="#fff4f8">
+  <link rel="stylesheet" href="./assets/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to case study</a>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="wordmark" href="./">Basmah Vania</a>
+    <nav aria-label="Main navigation"><a href="./#projects">Projects</a><a href="./#contact">Contact</a></nav>
+  </div></header>
+  <main id="main" class="shell case-page">
+    <header class="case-intro">
+      <p class="eyebrow">Full-stack case study</p>
+      <h1>IronRing</h1>
+      <p class="hero-lead">A storefront that turns a custom boxing ring configuration into a trackable quote.</p>
+      <p class="project-technologies">JavaScript · Node.js · SQLite · Netlify Functions and Blobs</p>
+      <div class="actions">
+        <a class="button" href="https://fancy-marigold-7f828f.netlify.app/ring-builder">Open the live ring builder</a>
+        <a class="button secondary" href="#quote-example">See the revision example</a>
+      </div>
+    </header>
+
+    <figure class="case-figure">
+      <img src="./assets/img/ironring-builder.jpg" width="1280" height="720" alt="IronRing ring builder showing size, platform and finish controls alongside the configured boxing ring and estimated price">
+      <figcaption>The configurator previews the selected options and displays an itemised estimate.</figcaption>
+    </figure>
+
+    <section class="case-section" aria-labelledby="problem-title">
+      <h2 id="problem-title">The problem</h2>
+      <p>A custom ring enquiry needs enough detail for staff to quote accurately. Once a price changes, a customer with an older tab open must be prevented from approving the wrong revision.</p>
+      <ol class="case-steps">
+        <li><strong>Configure</strong><p>Select a size, platform and finishes. The server recalculates the estimate and saves the configuration when the request is submitted.</p></li>
+        <li><strong>Review</strong><p>Staff issue a quote from a protected workspace. Each price update creates a numbered revision.</p></li>
+        <li><strong>Approve</strong><p>The customer opens a private tracking link and can approve the current revision.</p></li>
+      </ol>
+    </section>
+
+    <section class="case-section" id="quote-example" aria-labelledby="example-title">
+      <h2 id="example-title">What happens when a price changes?</h2>
+      <p>In this example, the customer still has revision 1 open when staff issue revision 2.</p>
+      <div class="quote-example">
+        <div><span>Customer’s open tab</span><strong>Revision 1 · £4,800</strong></div>
+        <div><span>Latest quote</span><strong>Revision 2 · £4,900</strong></div>
+        <div class="quote-result"><span>Attempt to approve revision 1</span><strong>Rejected · HTTP 409</strong><p>The app reloads the latest price for the customer to review before approving.</p></div>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="decisions-title">
+      <h2 id="decisions-title">Engineering decisions</h2>
+      <dl class="case-decisions">
+        <div><dt>Safe retries</dt><dd>Submitting the same request again with the same reference reuses the saved request.</dd></div>
+        <div><dt>Versioned approval</dt><dd>The database checks the requested revision and records approval in one transaction. Concurrent cloud writes use conditional updates to avoid overwriting each other.</dd></div>
+        <div><dt>Separate access</dt><dd>Customers can only view their own request through a private link. The staff workspace requires a separate access key.</dd></div>
+      </dl>
+      <p><strong>What I can show in a walkthrough.</strong> Automated tests cover server-side estimates, request retries, access checks, stale approvals, and persistence through a restart.</p>
+      <p><strong>Scope.</strong> This is a portfolio project with sample pricing. The hosted version stores a SQLite snapshot in Netlify Blobs. Rewriting the snapshot on each update is a trade-off suited to light traffic and a small volume of quote requests.</p>
+    </section>
+    <a class="back-link" href="./#projects">← Back to projects</a>
+  </main>
+  <footer class="site-footer"><div class="shell">Basmah Vania</div></footer>
+</body>
+</html>

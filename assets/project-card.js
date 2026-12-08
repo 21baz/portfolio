@@ -9,16 +9,24 @@ export function projectLink(value) {
   }
 }
 
+function localCaseLink(value) {
+  if (typeof value !== 'string' || !/^\.\/[a-z0-9-]+\.html$/.test(value)) return null;
+  return new URL(value, document.baseURI).href;
+}
+
 export function createProjectCard(project) {
   const card = document.createElement('article');
   card.className = 'project-card';
+  const caseLink = localCaseLink(project.caseStudy);
+  if (caseLink) card.classList.add('featured-project');
 
   if (project.image) {
     const image = document.createElement('img');
     image.className = 'bg';
     image.src = project.image;
     image.alt = '';
-    image.loading = 'lazy';
+    image.loading = caseLink ? 'eager' : 'lazy';
+    image.decoding = 'async';
     card.append(image);
   }
 
@@ -46,15 +54,21 @@ export function createProjectCard(project) {
   const links = document.createElement('div');
   links.className = 'project-links';
 
-  for (const [value, label] of [[project.demo, 'Live demo'], [project.code, 'Code']]) {
-    const href = projectLink(value);
+  const destinations = [
+    [caseLink, 'Read case study', false],
+    [projectLink(project.demo), project.demoLabel ?? 'Open project', true],
+    [projectLink(project.code), 'Source code', true]
+  ];
+  for (const [href, label, external] of destinations) {
     if (!href) continue;
 
     const link = document.createElement('a');
     link.className = 'pill-link';
     link.href = href;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
+    if (external) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
     link.textContent = label;
     link.setAttribute('aria-label', `${label} for ${project.title}`);
     links.append(link);

@@ -1,5 +1,19 @@
 [
   {
+    "title": "IronRing",
+    "description": "Configure a custom boxing ring, get an estimate, and request a quote. Staff can issue revisions, and customers can track and approve the latest version through a private link.",
+    "image": "assets/img/ironring-builder.jpg",
+    "demo": "https://fancy-marigold-7f828f.netlify.app/ring-builder",
+    "caseStudy": "./ironring.html",
+    "demoLabel": "Open ring builder",
+    "technologies": [
+      "JavaScript",
+      "Node.js",
+      "SQLite",
+      "Netlify"
+    ]
+  },
+  {
     "title": "Bradford Weather Intelligence",
     "description": "Combines live Open-Meteo conditions with historical university weather-station data. Includes CSV cleaning, interactive trends, weather alerts and correlation analysis.",
     "image": "assets/img/weather-dashboard.jpg",
@@ -34,11 +48,5 @@
       "HTML",
       "CSS"
     ]
-  },
-  {
-    "title": "IronRing E-Commerce Demo",
-    "description": "A storefront prototype for a custom boxing-ring business, with product browsing and an interactive ring builder.",
-    "image": "assets/img/boxing_app.jpg",
-    "demo": "https://fancy-marigold-7f828f.netlify.app"
   }
 ]
