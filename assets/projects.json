@@ -14,6 +14,16 @@
     ]
   },
   {
+    "title": "DIGM Activity Manager",
+    "description": "A Java desktop app for managing event records, with password checks, hashed passwords, two-factor authentication and tiered access for guests, signed-in users and staff.",
+    "caseStudy": "./digm.html",
+    "technologies": [
+      "Java",
+      "CSV",
+      "Role-based access control"
+    ]
+  },
+  {
     "title": "Bradford Weather Intelligence",
     "description": "Combines live Open-Meteo conditions with historical university weather-station data. Includes CSV cleaning, interactive trends, weather alerts and correlation analysis.",
     "image": "assets/img/weather-dashboard.jpg",

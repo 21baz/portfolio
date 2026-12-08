@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DIGM Activity Manager | Basmah Vania</title>
+  <meta name="description" content="A Java event-management case study covering account security and access levels for guests, signed-in users and staff.">
+  <meta name="theme-color" content="#fff4f8">
+  <link rel="stylesheet" href="./assets/app.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to case study</a>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="wordmark" href="./">Basmah Vania</a>
+    <nav aria-label="Main navigation"><a href="./#projects">Projects</a><a href="./#contact">Contact</a></nav>
+  </div></header>
+  <main id="main" class="shell case-page">
+    <header class="case-intro">
+      <p class="eyebrow">Java desktop application</p>
+      <h1>DIGM Activity Manager</h1>
+      <p class="hero-lead">An event-management app where guests, signed-in users and staff have different levels of access.</p>
+      <p class="project-technologies">Java · CSV · Role-based access control</p>
+    </header>
+    <section class="case-section" aria-labelledby="events-title">
+      <h2 id="events-title">Managing shared events</h2>
+      <p>I built a desktop interface for viewing, editing and reassigning event records stored in CSV files. Access to the application depends on the user’s role, with additional levels of authority within the staff team.</p>
+    </section>
+    <section class="case-section" aria-labelledby="access-title">
+      <h2 id="access-title">Account access</h2>
+      <ul class="case-steps">
+        <li><strong>Guests</strong><p>Limited access without signing in.</p></li>
+        <li><strong>Signed-in users</strong><p>Additional access through an authenticated account.</p></li>
+        <li><strong>Staff</strong><p>Broader permissions that vary by level within the staff hierarchy.</p></li>
+      </ul>
+    </section>
+    <section class="case-section" aria-labelledby="sign-in-title">
+      <h2 id="sign-in-title">Account security</h2>
+      <p>The app validates passwords, stores password hashes and uses two-factor authentication. The permissions model then controls what each role can access after sign-in.</p>
+    </section>
+    <a class="back-link" href="./#projects">← Back to projects</a>
+  </main>
+  <footer class="site-footer"><div class="shell">Basmah Vania</div></footer>
+</body>
+</html>
