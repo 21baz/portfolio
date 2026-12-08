@@ -119,3 +119,18 @@
 @media (prefers-reduced-motion: reduce) {
   [data-depth] { transform: none; }
 }
+
+.experiments { margin-top: clamp(2.5rem, 7vw, 5rem); }
+.home .experiments h2 { font-size: clamp(2.3rem, 6vw, 4.2rem); }
+.experiments .project-card .meta { padding: clamp(1rem, 2vw, 1.4rem); }
+.project-status { margin-bottom: .45rem; font-size: .78rem; font-weight: 750; color: #ffb8dc; }
+
+.lab-preview { width: 100%; }
+.lab-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 1rem 1.4rem; margin: 1.35rem 0 1.6rem; }
+.lab-controls[hidden] { display: none; }
+.lab-controls label { display: grid; gap: .3rem; color: #59143a; font-weight: 700; }
+.lab-controls input { min-width: 0; accent-color: #861e53; }
+.lab-controls input[type="color"] { width: 4rem; height: 2.5rem; border: 1px solid #bc819d; border-radius: .4rem; background: #fff; cursor: pointer; }
+.lab-controls input[type="range"] { height: 2.5rem; width: min(10rem, 100%); }
+.lab-controls button { cursor: pointer; font-family: inherit; }
+.lab-unavailable { margin: .75rem 0 1.25rem; color: #63505d; }

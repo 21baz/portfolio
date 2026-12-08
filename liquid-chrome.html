@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liquid Chrome Lab | Basmah Vania</title>
+  <meta name="description" content="Experiment with the colour, distortion and speed of the portfolio's liquid chrome WebGL shader.">
+  <link rel="stylesheet" href="./assets/app.css">
+  <link rel="stylesheet" href="./assets/home.css?v=experiments">
+  <script type="module" src="./assets/motion.js?v=experiments"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the lab</a>
+  <header class="site-header"><div class="shell header-inner">
+    <a class="wordmark" href="./">Basmah Vania</a>
+    <nav aria-label="Main navigation"><a href="./#experiments">Experiments</a><a href="./#projects">Projects</a></nav>
+  </div></header>
+  <main id="main" class="shell case-page">
+    <header class="case-intro">
+      <p class="eyebrow">WebGL experiment · In progress</p>
+      <h1>Liquid Chrome Lab</h1>
+      <p class="hero-lead">Adjust the shader behind my portfolio’s chrome centrepiece.</p>
+    </header>
+    <div class="lab-preview liquid-frame">
+      <canvas id="liquidCanvas" role="img" aria-label="Generative liquid chrome preview"></canvas>
+    </div>
+    <p class="lab-unavailable" id="lab-unavailable">The live preview needs JavaScript and WebGL.</p>
+    <form class="lab-controls" id="lab-controls" hidden>
+      <label>Colour <input type="color" name="colour" value="#ff8fd1"></label>
+      <label>Distortion <input type="range" name="distortion" min="0" max="0.9" step="0.01" value="0.45"></label>
+      <label>Speed <input type="range" name="speed" min="0" max="2" step="0.05" value="1"></label>
+      <button class="button secondary" type="reset">Reset settings</button>
+    </form>
+    <section class="case-section" aria-labelledby="lab-about">
+      <h2 id="lab-about">How the effect works</h2>
+      <p>The fragment shader distorts a wave pattern and blends in silver highlights. The preview pauses when it scrolls out of view and shows a still image when reduced motion is enabled.</p>
+    </section>
+    <a class="back-link" href="./#experiments">← Back to experiments</a>
+  </main>
+  <footer class="site-footer"><div class="shell">Basmah Vania</div></footer>
+</body>
+</html>

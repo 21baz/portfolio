@@ -110,7 +110,7 @@ createServer(async (request, response) => {
   if (request.method !== 'GET') return send(response, 405, 'Method not allowed.');
 
   const path = { '/': 'index.html', '/add-project': 'tools/project-editor.html' }[route] ?? route.slice(1);
-  if (!/^((?:index|ironring)\.html|tools\/project-editor\.js|assets\/[\w-]+\.(css|js|json)|assets\/img\/[\w-]+\.(jpg|png|webp))$/.test(path)
+  if (!/^((?:index|ironring|liquid-chrome)\.html|tools\/project-editor\.js|assets\/[\w-]+\.(css|js|json)|assets\/img\/[\w-]+\.(jpg|png|webp))$/.test(path)
       && path !== 'tools/project-editor.html') {
     return send(response, 404, 'Page not found.');
   }

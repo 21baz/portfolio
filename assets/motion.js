@@ -117,7 +117,8 @@ function initLiquidChrome(motion){
   // Non-interactive: fixed centre (no handlers added)
   gl.uniform2f(uMouse, 0.5, 0.5);
 
-  const start = performance.now();
+  let previousFrame = 0;
+  let speed = 1;
   let frameId = 0;
   let visible = true;
   let lastTime = 0;
@@ -138,18 +139,37 @@ function initLiquidChrome(motion){
   }
 
   function animate(now) {
-    lastTime = (now - start) / 2500;
+    if (previousFrame) lastTime += (now - previousFrame) * speed / 2500;
+    previousFrame = now;
     draw(lastTime);
     frameId = requestAnimationFrame(animate);
   }
 
   function syncAnimation() {
-    const shouldPlay = visible && !document.hidden && !motion.matches;
+    const shouldPlay = visible && !document.hidden && !motion.matches && speed > 0;
     if (shouldPlay && !frameId) frameId = requestAnimationFrame(animate);
     if (!shouldPlay && frameId) {
       cancelAnimationFrame(frameId);
       frameId = 0;
+      previousFrame = 0;
     }
+  }
+
+  const controls = document.getElementById('lab-controls');
+  if (controls) {
+    const { colour, distortion, speed: speedInput } = controls.elements;
+    function updateControls() {
+      const rgb = colour.value.slice(1).match(/../g).map(channel => parseInt(channel, 16) / 255);
+      gl.uniform3fv(uBaseColor, rgb);
+      gl.uniform1f(uAmplitude, distortion.valueAsNumber);
+      speed = speedInput.valueAsNumber;
+      draw(lastTime);
+      syncAnimation();
+    }
+    controls.addEventListener('input', updateControls);
+    controls.addEventListener('reset', () => queueMicrotask(updateControls));
+    controls.hidden = false;
+    document.getElementById('lab-unavailable').hidden = true;
   }
 
   resize();
@@ -165,7 +185,7 @@ function initLiquidChrome(motion){
 
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const hero = document.querySelector('.liquid-hero');
-const layers = [...hero.querySelectorAll('[data-depth]')];
+const layers = hero ? [...hero.querySelectorAll('[data-depth]')] : [];
 let scrollFrame = 0;
 
 function updateParallax() {
@@ -174,9 +194,11 @@ function updateParallax() {
   for (const layer of layers) layer.style.setProperty('--parallax-y', `${scroll * Number(layer.dataset.depth)}px`);
 }
 
-window.addEventListener('scroll', () => {
-  if (!scrollFrame && !motion.matches) scrollFrame = requestAnimationFrame(updateParallax);
-}, { passive: true });
-motion.addEventListener('change', updateParallax);
-updateParallax();
+if (hero) {
+  window.addEventListener('scroll', () => {
+    if (!scrollFrame && !motion.matches) scrollFrame = requestAnimationFrame(updateParallax);
+  }, { passive: true });
+  motion.addEventListener('change', updateParallax);
+  updateParallax();
+}
 initLiquidChrome(motion);

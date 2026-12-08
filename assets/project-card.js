@@ -9,7 +9,7 @@ export function projectLink(value) {
   }
 }
 
-function localCaseLink(value) {
+function localProjectLink(value) {
   if (typeof value !== 'string' || !/^\.\/[a-z0-9-]+\.html$/.test(value)) return null;
   return new URL(value, document.baseURI).href;
 }
@@ -17,7 +17,7 @@ function localCaseLink(value) {
 export function createProjectCard(project) {
   const card = document.createElement('article');
   card.className = 'project-card';
-  const caseLink = localCaseLink(project.caseStudy);
+  const caseLink = localProjectLink(project.caseStudy);
   if (caseLink) card.classList.add('featured-project');
 
   if (project.image) {
@@ -35,6 +35,12 @@ export function createProjectCard(project) {
 
   const title = document.createElement('h3');
   title.textContent = project.title;
+  if (project.status) {
+    const status = document.createElement('p');
+    status.className = 'project-status';
+    status.textContent = project.status;
+    meta.append(status);
+  }
   meta.append(title);
 
   if (project.description) {
@@ -56,8 +62,9 @@ export function createProjectCard(project) {
 
   const destinations = [
     [caseLink, 'Read case study', false],
+    [localProjectLink(project.preview), project.previewLabel ?? 'Open project', false],
     [projectLink(project.demo), project.demoLabel ?? 'Open project', true],
-    [projectLink(project.code), 'Source code', true]
+    [projectLink(project.code), project.codeLabel ?? 'Source code', true]
   ];
   for (const [href, label, external] of destinations) {
     if (!href) continue;

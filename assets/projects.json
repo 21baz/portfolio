@@ -48,5 +48,39 @@
       "HTML",
       "CSS"
     ]
+  },
+  {
+    "title": "Vektr",
+    "collection": "experiments",
+    "description": "A trading portfolio dashboard for tracking portfolio balance, profit and loss, returns, and drawdown. The hosted app opens at sign-in.",
+    "demo": "https://orbit-folio-23.lovable.app",
+    "demoLabel": "Open app",
+    "code": "https://github.com/21baz/Vektr",
+    "codeLabel": "GitHub project"
+  },
+  {
+    "title": "Fantasy Character Generator",
+    "collection": "experiments",
+    "status": "Prototype",
+    "description": "A React app that generates fantasy character profiles with Gemini. It can create portraits, regenerate backstories, and save characters in a local collection.",
+    "code": "https://github.com/21baz/Fantasy-Character-Generator",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Gemini API"
+    ]
+  },
+  {
+    "title": "Liquid Chrome Lab",
+    "collection": "experiments",
+    "status": "In progress",
+    "description": "A hands-on version of the portfolio’s liquid chrome effect. Change its colour, distortion, and speed to see how the WebGL shader responds.",
+    "preview": "./liquid-chrome.html",
+    "previewLabel": "Try the lab",
+    "technologies": [
+      "WebGL",
+      "GLSL",
+      "JavaScript"
+    ]
   }
 ]
