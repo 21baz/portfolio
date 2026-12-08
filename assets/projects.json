@@ -15,11 +15,13 @@
   },
   {
     "title": "DIGM Activity Manager",
-    "description": "A Java desktop app for managing event records, with password checks, hashed passwords, two-factor authentication and tiered access for guests, signed-in users and staff.",
+    "description": "Manage an event programme with guest browsing, participant RSVPs, staff assignments and tiered permissions. The web app uses hashed passwords and authenticator-based sign-in.",
     "caseStudy": "./digm.html",
+    "demo": "https://digm-activity-manager.netlify.app/",
+    "demoLabel": "Open Activity Manager",
     "technologies": [
-      "Java",
-      "CSV",
+      "JavaScript",
+      "Node.js",
       "Role-based access control"
     ]
   },

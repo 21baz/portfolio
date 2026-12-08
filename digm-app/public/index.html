@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse events, register attendance, and manage an event programme in DIGM Activity Manager.">
+  <meta name="theme-color" content="#f8f8f2">
+  <title>DIGM Activity Manager</title>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/ui.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell bar">
+      <a class="brand" href="/" aria-label="DIGM Activity Manager home">DIGM<span></span></a>
+      <a href="https://21baz.github.io/portfolio/digm.html">Portfolio</a>
+    </div>
+  </header>
+  <main class="shell">
+    <header class="intro">
+      <div>
+        <p class="kicker">EVENT OPERATIONS</p>
+        <h1 id="workspace-name">Activity Manager</h1>
+        <p id="intro-copy">Browse the sample programme or create a workspace to manage your own events.</p>
+      </div>
+      <div id="account-actions" class="actions">
+        <button type="button" data-open="register">Create workspace</button>
+      </div>
+    </header>
+    <section class="board" aria-labelledby="board-title">
+      <header class="board-head">
+        <div><p class="kicker">PROGRAMME</p><h2 id="board-title">Event schedule</h2></div>
+        <div class="actions">
+          <button type="button" class="secondary" id="invite-button" hidden>Invite user</button>
+          <button type="button" id="new-event" hidden>New event</button>
+        </div>
+      </header>
+      <p id="status" role="status"></p>
+      <ul id="events" class="events"></ul>
+    </section>
+    <section class="roles" aria-labelledby="access-title">
+      <h2 id="access-title">Workspace access</h2>
+      <dl>
+        <div><dt>Guest</dt><dd>View published events.</dd></div>
+        <div><dt>Member</dt><dd>See the programme and RSVP.</dd></div>
+        <div><dt>Coordinator</dt><dd>Create and edit draft events.</dd></div>
+        <div><dt>Manager</dt><dd>Assign, publish and delete events.</dd></div>
+        <div><dt>Owner</dt><dd>Manage events and invite users.</dd></div>
+      </dl>
+    </section>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" class="secondary" id="close-dialog">Close</button></div>
+    <div id="dialog-body"></div>
+    <p id="dialog-status" role="status"></p>
+  </dialog>
+  <template id="register">
+    <p>Your workspace starts with two sample events. Set up two-factor authentication to start managing it.</p>
+    <form data-action="register">
+      <label>Workspace name<input name="name" required minlength="2" maxlength="60"></label>
+      <label>Username<input name="username" required minlength="3" maxlength="30" autocomplete="username"></label>
+      <label>Password<input name="password" required type="password" minlength="12" maxlength="128" autocomplete="new-password"><small>Use at least 12 characters.</small></label>
+      <button>Create workspace</button>
+    </form>
+  </template>
+  <template id="login">
+    <form data-action="login">
+      <label>Username<input name="username" required maxlength="30" autocomplete="username"></label>
+      <label>Password<input name="password" required type="password" maxlength="128" autocomplete="current-password"></label>
+      <button>Continue to verification</button>
+    </form>
+  </template>
+  <template id="join">
+    <form data-action="join">
+      <label>Invitation code<input name="invite" required minlength="32" maxlength="32" autocomplete="off"></label>
+      <label>Username<input name="username" required minlength="3" maxlength="30" autocomplete="username"></label>
+      <label>Password<input name="password" required type="password" minlength="12" maxlength="128" autocomplete="new-password"><small>Use at least 12 characters.</small></label>
+      <button>Accept invitation</button>
+    </form>
+  </template>
+  <template id="verify">
+    <div id="enrolment" hidden>
+      <p>Add this workspace to your authenticator app using the setup key. Choose a time-based code.</p>
+      <output id="setup-key"></output>
+    </div>
+    <form data-action="verify">
+      <label>Authenticator code<input name="code" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></label>
+      <button>Verify and sign in</button>
+    </form>
+  </template>
+  <template id="invite">
+    <p>The invitation is valid for 24 hours and can be used once.</p>
+    <form data-action="invite">
+      <label>Role<select name="role"><option value="member">Member</option><option value="coordinator">Coordinator</option><option value="manager">Manager</option></select></label>
+      <button>Create invitation</button>
+    </form>
+    <label id="invite-result" hidden>Invitation link<input id="invite-link" readonly></label>
+  </template>
+  <template id="save-event">
+    <form data-action="save-event">
+      <input type="hidden" name="id">
+      <label>Event title<input name="title" required minlength="2" maxlength="100"></label>
+      <label>Date<input name="date" required type="date"></label>
+      <label>Venue<input name="venue" required minlength="2" maxlength="80"></label>
+      <label id="staff-label">Assigned staff<select name="assignee"><option value="">Unassigned</option></select></label>
+      <label class="tick" id="publish-label"><input type="checkbox" name="publish"> Publish on the programme</label>
+      <button>Save event</button>
+    </form>
+  </template>
+  <template id="delete-event">
+    <p id="delete-context"></p>
+    <form data-action="delete-event">
+      <input name="id" type="hidden">
+      <button class="danger">Delete event</button>
+    </form>
+  </template>
+</body>
+</html>
