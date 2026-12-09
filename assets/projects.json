@@ -1,5 +1,19 @@
 [
   {
+    "title": "CommuteROI",
+    "description": "A UK commute calculator and Chrome extension that shows what a job pays once fares and unpaid travel time are counted. Compare offers, adjust office days and see which assumptions affect the result.",
+    "image": "assets/img/commuteroi.jpg",
+    "demo": "https://21baz.github.io/commuteroi/",
+    "demoLabel": "Try the calculator",
+    "code": "https://github.com/21baz/commuteroi",
+    "technologies": [
+      "React",
+      "TypeScript",
+      "Leaflet",
+      "Chrome Extension"
+    ]
+  },
+  {
     "title": "IronRing",
     "description": "Configure a custom boxing ring, get an estimate, and request a quote. Staff can issue revisions, and customers can track and approve the latest version through a private link.",
     "image": "assets/img/ironring-builder.jpg",
